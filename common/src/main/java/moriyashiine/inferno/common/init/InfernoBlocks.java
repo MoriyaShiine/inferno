@@ -92,7 +92,7 @@ public class InfernoBlocks {
 	public static final Block SHINING_OAK_STAIRS = registerBlock(InfernoBlockItemIds.SHINING_OAK_STAIRS, properties -> new StairBlock(SHINING_OAK_PLANKS.defaultBlockState(), properties), ofFullCopy(SHINING_OAK_PLANKS));
 	public static final Block SHINING_OAK_SLAB = registerBlock(InfernoBlockItemIds.SHINING_OAK_SLAB, SlabBlock::new, ofFullCopy(SHINING_OAK_PLANKS));
 	public static final Block SHINING_OAK_FENCE = registerBlock(InfernoBlockItemIds.SHINING_OAK_FENCE, FenceBlock::new, ofFullCopy(SHINING_OAK_PLANKS));
-	public static final Block SHINING_OAK_FENCE_GATE = registerBlock(InfernoBlockItemIds.SHINING_OAK_FENCE_GATE, settings -> new FenceGateBlock(SHINING_OAK_WOOD_TYPE, settings), ofFullCopy(SHINING_OAK_PLANKS));
+	public static final Block SHINING_OAK_FENCE_GATE = registerBlock(InfernoBlockItemIds.SHINING_OAK_FENCE_GATE, properties -> new FenceGateBlock(SHINING_OAK_WOOD_TYPE, properties), ofFullCopy(SHINING_OAK_PLANKS));
 	public static final Block SHINING_OAK_DOOR = registerBlock(InfernoBlockItemIds.SHINING_OAK_DOOR, properties -> new DoorBlock(SHINING_OAK_BLOCK_SET_TYPE, properties), of()
 			.mapColor(SHINING_OAK_PLANKS.defaultMapColor())
 			.instrument(NoteBlockInstrument.BASS)
@@ -149,11 +149,14 @@ public class InfernoBlocks {
 	// remains
 	public static final Block CHARRED_LOG = registerBlock(InfernoBlockItemIds.CHARRED_LOG, CharredLogBlock::new, of()
 			.mapColor(MapColor.COLOR_BLACK)
-			.sound(InfernoSoundEvents.CHARRED_LOG).strength(1).pushReaction(PushReaction.POPPED));
+			.sound(InfernoSoundEvents.CHARRED_LOG)
+			.strength(1)
+			.pushReaction(PushReaction.POPPED));
 	public static final Block SCORCHED_EARTH = registerBlock(InfernoBlockItemIds.SCORCHED_EARTH, ScorchedEarthBlock::new, of()
 			.mapColor(DyeColor.BLACK)
 			.randomTicks()
-			.sound(InfernoSoundEvents.SCORCHED_EARTH).strength(0.6F));
+			.sound(InfernoSoundEvents.SCORCHED_EARTH)
+			.strength(0.6F));
 	// plants
 	public static final Block BEARGRASS = registerBlock(InfernoBlockItemIds.BEARGRASS, TallFlowerBlock::new, ofFullCopy(Blocks.SUNFLOWER));
 	public static final Block GOLDENROD = registerBlock(InfernoBlockItemIds.GOLDENROD, properties -> new FlowerBlock(MobEffects.HASTE, 7, properties), ofFullCopy(Blocks.DANDELION));

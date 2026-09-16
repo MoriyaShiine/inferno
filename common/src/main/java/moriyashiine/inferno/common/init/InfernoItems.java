@@ -33,11 +33,18 @@ public class InfernoItems {
 	public static final Item SHINING_OAK_TRAPDOOR = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_TRAPDOOR, InfernoBlocks.SHINING_OAK_TRAPDOOR, fireproof());
 	public static final Item SHINING_OAK_PRESSURE_PLATE = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_PRESSURE_PLATE, InfernoBlocks.SHINING_OAK_PRESSURE_PLATE, fireproof());
 	public static final Item SHINING_OAK_BUTTON = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_BUTTON, InfernoBlocks.SHINING_OAK_BUTTON, fireproof());
-	public static final Item SHINING_OAK_SHELF = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_SHELF, InfernoBlocks.SHINING_OAK_SHELF, fireproof().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
-	public static final Item SHINING_OAK_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_SIGN.item(), properties -> new StandingAndWallBlockItem(InfernoBlocks.SHINING_OAK_SIGN, InfernoBlocks.SHINING_OAK_WALL_SIGN, Direction.DOWN, properties), fireproof().useBlockDescriptionPrefix().stacksTo(16));
-	public static final Item SHINING_OAK_HANGING_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_HANGING_SIGN.item(), properties -> new HangingSignItem(InfernoBlocks.SHINING_OAK_HANGING_SIGN, InfernoBlocks.SHINING_OAK_WALL_HANGING_SIGN, properties), fireproof().useBlockDescriptionPrefix().stacksTo(16));
-	public static final Item SHINING_OAK_RAFT = registerItem(InfernoItemIds.SHINING_OAK_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_RAFT, properties), fireproof().stacksTo(1));
-	public static final Item SHINING_OAK_CHEST_RAFT = registerItem(InfernoItemIds.SHINING_OAK_CHEST_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_CHEST_RAFT, properties), fireproof().stacksTo(1));
+	public static final Item SHINING_OAK_SHELF = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_SHELF, InfernoBlocks.SHINING_OAK_SHELF, fireproof()
+			.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+	public static final Item SHINING_OAK_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_SIGN.item(), properties -> new StandingAndWallBlockItem(InfernoBlocks.SHINING_OAK_SIGN, InfernoBlocks.SHINING_OAK_WALL_SIGN, Direction.DOWN, properties), fireproof()
+			.useBlockDescriptionPrefix()
+			.stacksTo(16));
+	public static final Item SHINING_OAK_HANGING_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_HANGING_SIGN.item(), properties -> new HangingSignItem(InfernoBlocks.SHINING_OAK_HANGING_SIGN, InfernoBlocks.SHINING_OAK_WALL_HANGING_SIGN, properties), fireproof()
+			.useBlockDescriptionPrefix()
+			.stacksTo(16));
+	public static final Item SHINING_OAK_RAFT = registerItem(InfernoItemIds.SHINING_OAK_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_RAFT, properties), fireproof()
+			.stacksTo(1));
+	public static final Item SHINING_OAK_CHEST_RAFT = registerItem(InfernoItemIds.SHINING_OAK_CHEST_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_CHEST_RAFT, properties), fireproof()
+			.stacksTo(1));
 	// remains
 	public static final Item CHARRED_LOG = registerBlockItem(InfernoBlockItemIds.CHARRED_LOG, InfernoBlocks.CHARRED_LOG, properties()
 			.compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
@@ -55,7 +62,8 @@ public class InfernoItems {
 	public static final Item PRAIRIE_FIRE = registerBlockItem(InfernoBlockItemIds.PRAIRIE_FIRE, InfernoBlocks.PRAIRIE_FIRE, properties()
 			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	// copper fire
-	public static final Item COPPER_CAMPFIRE = registerBlockItem(InfernoBlockItemIds.COPPER_CAMPFIRE, InfernoBlocks.COPPER_CAMPFIRE, properties().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+	public static final Item COPPER_CAMPFIRE = registerBlockItem(InfernoBlockItemIds.COPPER_CAMPFIRE, InfernoBlocks.COPPER_CAMPFIRE, properties()
+			.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 
 	public static void init() {
 		TAB = registerCreativeModeTab(FabricCreativeModeTab.builder().title(Component.translatable("itemGroup." + Inferno.MOD_ID)).icon(SHINING_OAK_SAPLING::getDefaultInstance).displayItems((_, output) -> {
