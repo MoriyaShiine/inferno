@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:copper_campfire"
+		"recipes": "inferno:copper_campfire"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

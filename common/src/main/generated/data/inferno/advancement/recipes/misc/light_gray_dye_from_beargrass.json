@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:light_gray_dye_from_beargrass"
+		"recipes": "inferno:light_gray_dye_from_beargrass"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

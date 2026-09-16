@@ -20,7 +20,7 @@ public class SpreadingSnowyBlockMixin {
 	@ModifyExpressionValue(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z"))
 	private boolean inferno$scorchedEarth(boolean original, BlockState state, ServerLevel level, @Local(name = "testPos") BlockPos testPos) {
 		if (level.getBlockState(testPos).is(InfernoBlocks.SCORCHED_EARTH)) {
-			for (BlockPos otherPos : BlockPos.withinManhattan(testPos, 2, 2, 2)) {
+			for (BlockPos otherPos : BlockPos.withinBoxByManhattanDistance(testPos, 2, 2, 2)) {
 				if (level.isRainingAt(otherPos.above())) {
 					return true;
 				}

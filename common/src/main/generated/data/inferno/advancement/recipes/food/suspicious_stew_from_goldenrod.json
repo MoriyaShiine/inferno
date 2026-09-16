@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:suspicious_stew_from_goldenrod"
+		"recipes": "inferno:suspicious_stew_from_goldenrod"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

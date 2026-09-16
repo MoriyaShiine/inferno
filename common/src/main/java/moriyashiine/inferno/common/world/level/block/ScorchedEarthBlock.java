@@ -1,6 +1,5 @@
 package moriyashiine.inferno.common.world.level.block;
 
-import com.mojang.serialization.MapCodec;
 import moriyashiine.inferno.common.init.InfernoBlocks;
 import moriyashiine.inferno.common.tag.InfernoBlockTags;
 import net.minecraft.core.BlockPos;
@@ -32,35 +31,28 @@ public class ScorchedEarthBlock extends SpreadingSnowyBlock implements Bonemeala
 		RANDOM_ROLLS.add(PLACEHOLDER, 15);
 	}
 
-	public static final MapCodec<ScorchedEarthBlock> CODEC = simpleCodec(ScorchedEarthBlock::new);
-
 	public ScorchedEarthBlock(Properties properties) {
 		super(properties, BlockItemIds.DIRT.block());
 	}
 
 	@Override
-	protected MapCodec<ScorchedEarthBlock> codec() {
-		return CODEC;
-	}
-
-	@Override
-	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
 		return level.getBlockState(pos.above()).isAir() && level.isInsideBuildHeight(pos.above());
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		int toHeal = random.nextIntBetweenInclusive(20, 36);
 		int toCompare = toHeal;
 		List<BlockPos> connected = new ArrayList<>();
 		connected.add(pos);
 		BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-		for (BlockPos otherPos : BlockPos.withinManhattan(pos, 8, 8, 8)) {
+		for (BlockPos otherPos : BlockPos.withinBoxByManhattanDistance(pos, 8, 8, 8)) {
 			if (!pos.equals(otherPos) && level.getBlockState(otherPos).is(this) && level.getBlockState(otherPos.above()).isAir() && isConnected(otherPos, connected, mutable)) {
 				connected.add(otherPos.immutable());
 				if (--toHeal == 0) {
@@ -77,7 +69,7 @@ public class ScorchedEarthBlock extends SpreadingSnowyBlock implements Bonemeala
 				Block randomRoll = getRandomRoll(random);
 				placeRandomRoll(level, randomPos, randomRoll);
 			}
-			((GrassBlock) Blocks.GRASS_BLOCK).performBonemeal(level, random, pos, level.getBlockState(pos));
+			((GrassBlock) Blocks.GRASS_BLOCK).performBonemeal(level, random, pos, level.getBlockState(pos), source);
 			level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 15);
 		}
 	}

@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:suspicious_stew_from_golden_poppy"
+		"recipes": "inferno:suspicious_stew_from_golden_poppy"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

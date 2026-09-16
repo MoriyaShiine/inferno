@@ -1,5 +1,6 @@
 package moriyashiine.inferno.datagen;
 
+import moriyashiine.inferno.common.init.InfernoContextIntProviders;
 import moriyashiine.inferno.common.init.InfernoWorldGeneration;
 import moriyashiine.inferno.datagen.provider.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -23,7 +24,12 @@ public class InfernoDataGenerator implements DataGeneratorEntrypoint {
 
 	@Override
 	public void buildRegistry(RegistrySetBuilder registryBuilder) {
-		registryBuilder.add(Registries.CONFIGURED_FEATURE, InfernoWorldGeneration::bootstrapConfigured);
-		registryBuilder.add(Registries.PLACED_FEATURE, InfernoWorldGeneration::bootstrapPlaced);
+		registryBuilder.add(Registries.FEATURE, InfernoWorldGeneration::bootstrapFeature);
+		registryBuilder.add(Registries.PLACED_FEATURE, InfernoWorldGeneration::bootstrapPlacedFeature);
+	}
+
+	@Override
+	public void buildReloadableRegistry(RegistrySetBuilder registryBuilder) {
+		registryBuilder.add(Registries.CONTEXT_INT_PROVIDER, InfernoContextIntProviders::bootstrap);
 	}
 }

@@ -51,7 +51,7 @@ public class SmokyFogEvent implements ClientTickEvents.EndLevelTick {
 				int[] counted = {0};
 				if (level.dimension() != Level.NETHER) {
 					final int range = 16;
-					BlockPos.withinManhattan(client.getCameraEntity().blockPosition(), range, range, range).forEach(pos -> {
+					BlockPos.withinBoxByManhattanDistance(client.getCameraEntity().blockPosition(), range, range, range).forEach(pos -> {
 						if (counted[0] < MAX_FIRE_BLOCKS && level.getBlockState(pos).is(BlockTags.FIRE)) {
 							counted[0]++;
 						}

@@ -109,11 +109,17 @@ public class InfernoBlockTagsProvider extends FabricTagsProvider.BlockTagsProvid
 		builder(BlockTags.WALL_HANGING_SIGNS)
 				.add(InfernoBlockIds.SHINING_OAK_WALL_HANGING_SIGN);
 		// remains
+		builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+				.add(InfernoBlockItemIds.CHARRED_LOG);
 		builder(BlockTags.MINEABLE_WITH_AXE)
 				.add(InfernoBlockItemIds.CHARRED_LOG);
 		builder(BlockTags.MINEABLE_WITH_SHOVEL)
 				.add(InfernoBlockItemIds.SCORCHED_EARTH);
 		builder(BlockTags.GRASS_BLOCKS)
+				.add(InfernoBlockItemIds.SCORCHED_EARTH);
+		builder(BlockTags.SUPPORTS_BIG_DRIPLEAF)
+				.add(InfernoBlockItemIds.SCORCHED_EARTH);
+		builder(BlockTags.TURNS_INTO_DIRT_PATH)
 				.add(InfernoBlockItemIds.SCORCHED_EARTH);
 		// plants
 		builder(BlockTags.BEE_ATTRACTIVE)
@@ -137,6 +143,11 @@ public class InfernoBlockTagsProvider extends FabricTagsProvider.BlockTagsProvid
 				.add(InfernoBlockIds.POTTED_FIREWEED)
 				.add(InfernoBlockIds.POTTED_PRAIRIE_FIRE);
 		// copper fire
+		builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+				.add(InfernoBlockItemIds.COPPER_CAMPFIRE);
+		builder(BlockTags.DANGEROUS_FOR_TELEPORTATION)
+				.add(InfernoBlockItemIds.COPPER_CAMPFIRE)
+				.add(InfernoBlockIds.COPPER_FIRE);
 		builder(BlockTags.MINEABLE_WITH_AXE)
 				.add(InfernoBlockItemIds.COPPER_CAMPFIRE);
 		builder(BlockTags.CAMPFIRES)

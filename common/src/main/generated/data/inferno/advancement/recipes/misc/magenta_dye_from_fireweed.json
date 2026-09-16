@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:magenta_dye_from_fireweed"
+		"recipes": "inferno:magenta_dye_from_fireweed"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

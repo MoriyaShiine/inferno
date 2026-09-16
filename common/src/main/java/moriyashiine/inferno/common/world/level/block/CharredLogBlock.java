@@ -1,6 +1,5 @@
 package moriyashiine.inferno.common.world.level.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -19,16 +18,9 @@ import org.jspecify.annotations.Nullable;
 import static net.minecraft.world.level.block.RotatedPillarBlock.AXIS;
 
 public class CharredLogBlock extends FallingBlock {
-	public static final MapCodec<CharredLogBlock> CODEC = simpleCodec(CharredLogBlock::new);
-
 	public CharredLogBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.Y));
-	}
-
-	@Override
-	protected MapCodec<CharredLogBlock> codec() {
-		return CODEC;
 	}
 
 	@Override

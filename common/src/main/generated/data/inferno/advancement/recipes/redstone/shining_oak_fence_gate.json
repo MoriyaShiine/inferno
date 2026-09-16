@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:shining_oak_fence_gate"
+		"recipes": "inferno:shining_oak_fence_gate"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

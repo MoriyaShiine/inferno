@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:shining_oak_door"
+		"recipes": "inferno:shining_oak_door"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

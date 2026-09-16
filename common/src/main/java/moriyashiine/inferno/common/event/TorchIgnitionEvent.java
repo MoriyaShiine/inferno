@@ -22,8 +22,10 @@ public class TorchIgnitionEvent implements AfterDamageIncludingDeathEvent {
 			boolean soul = stack.is(Items.SOUL_TORCH);
 			if (stack.is(Items.TORCH) || soul) {
 				victim.igniteForSeconds(4);
+				if (!attacker.hasInfiniteMaterials()) {
+					attacker.onEquippedItemBroken(stack, EquipmentSlot.MAINHAND);
+				}
 				stack.consume(1, attacker);
-				attacker.onEquippedItemBroken(stack.getItem(), EquipmentSlot.MAINHAND);
 				InfernoEntityComponents.ENTITY_FIRE_SPREAD.get(victim).setAllowFireSpread(true);
 				if (InfernoConfig.onSoulFire) {
 					OnSoulFireComponent onSoulFire = InfernoEntityComponents.ON_SOUL_FIRE.get(victim);

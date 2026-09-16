@@ -9,8 +9,7 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -43,7 +42,7 @@ public class InfernoBlockLootSubProvider extends FabricBlockLootSubProvider {
 		dropSelf(InfernoBlocks.SHINING_OAK_SIGN);
 		dropSelf(InfernoBlocks.SHINING_OAK_HANGING_SIGN);
 		// remains
-		add(InfernoBlocks.CHARRED_LOG, block -> createSingleItemTableWithSilkTouch(block, Items.CHARCOAL, UniformGenerator.between(1, 4)));
+		add(InfernoBlocks.CHARRED_LOG, block -> createSingleItemTableWithSilkTouch(block, Items.CHARCOAL, ContextIntProviders.between(1, 4)));
 		add(InfernoBlocks.SCORCHED_EARTH, block -> createSingleItemTableWithSilkTouch(block, Items.DIRT));
 		// plants
 		add(InfernoBlocks.BEARGRASS, block -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
@@ -56,7 +55,7 @@ public class InfernoBlockLootSubProvider extends FabricBlockLootSubProvider {
 		dropSelf(InfernoBlocks.PRAIRIE_FIRE);
 		dropPottedContents(InfernoBlocks.POTTED_PRAIRIE_FIRE);
 		// copper fire
-		add(InfernoBlocks.COPPER_CAMPFIRE, block -> createSilkTouchDispatchTable(block, applyExplosionCondition(block, LootItem.lootTableItem(Items.COPPER_INGOT).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
+		add(InfernoBlocks.COPPER_CAMPFIRE, block -> createSilkTouchDispatchTable(block, applyExplosionCondition(block, LootItem.lootTableItem(Items.COPPER_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
 		add(InfernoBlocks.COPPER_FIRE, noDrop());
 	}
 }

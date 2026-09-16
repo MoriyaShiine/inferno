@@ -5,12 +5,12 @@ import moriyashiine.inferno.common.references.InfernoBlockItemIds;
 import moriyashiine.inferno.common.references.InfernoItemIds;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.fabric.api.registry.CompostableRegistry;
-import net.fabricmc.fabric.api.registry.FuelValueEvents;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import static moriyashiine.strawberrylib.api.module.SLibRegistries.*;
 
@@ -34,25 +34,28 @@ public class InfernoItems {
 	public static final Item SHINING_OAK_PRESSURE_PLATE = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_PRESSURE_PLATE, InfernoBlocks.SHINING_OAK_PRESSURE_PLATE, fireproof());
 	public static final Item SHINING_OAK_BUTTON = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_BUTTON, InfernoBlocks.SHINING_OAK_BUTTON, fireproof());
 	public static final Item SHINING_OAK_SHELF = registerBlockItem(InfernoBlockItemIds.SHINING_OAK_SHELF, InfernoBlocks.SHINING_OAK_SHELF, fireproof().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
-	public static final Item SHINING_OAK_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_SIGN.item(), properties -> new SignItem(InfernoBlocks.SHINING_OAK_SIGN, InfernoBlocks.SHINING_OAK_WALL_SIGN, properties), fireproof().useBlockDescriptionPrefix().stacksTo(16));
+	public static final Item SHINING_OAK_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_SIGN.item(), properties -> new StandingAndWallBlockItem(InfernoBlocks.SHINING_OAK_SIGN, InfernoBlocks.SHINING_OAK_WALL_SIGN, Direction.DOWN, properties), fireproof().useBlockDescriptionPrefix().stacksTo(16));
 	public static final Item SHINING_OAK_HANGING_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_HANGING_SIGN.item(), properties -> new HangingSignItem(InfernoBlocks.SHINING_OAK_HANGING_SIGN, InfernoBlocks.SHINING_OAK_WALL_HANGING_SIGN, properties), fireproof().useBlockDescriptionPrefix().stacksTo(16));
 	public static final Item SHINING_OAK_RAFT = registerItem(InfernoItemIds.SHINING_OAK_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_RAFT, properties), fireproof().stacksTo(1));
 	public static final Item SHINING_OAK_CHEST_RAFT = registerItem(InfernoItemIds.SHINING_OAK_CHEST_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_CHEST_RAFT, properties), fireproof().stacksTo(1));
 	// remains
-	public static final Item CHARRED_LOG = registerBlockItem(InfernoBlockItemIds.CHARRED_LOG, InfernoBlocks.CHARRED_LOG);
+	public static final Item CHARRED_LOG = registerBlockItem(InfernoBlockItemIds.CHARRED_LOG, InfernoBlocks.CHARRED_LOG, properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
+			.cookingFuel(InfernoContextIntProviders.COOKING_TIME_CHARRED_LOG));
 	public static final Item SCORCHED_EARTH = registerBlockItem(InfernoBlockItemIds.SCORCHED_EARTH, InfernoBlocks.SCORCHED_EARTH);
 	// plants
-	public static final Item BEARGRASS = registerBlockItem(InfernoBlockItemIds.BEARGRASS, InfernoBlocks.BEARGRASS);
-	public static final Item GOLDENROD = registerBlockItem(InfernoBlockItemIds.GOLDENROD, InfernoBlocks.GOLDENROD);
-	public static final Item GOLDEN_POPPY = registerBlockItem(InfernoBlockItemIds.GOLDEN_POPPY, InfernoBlocks.GOLDEN_POPPY);
-	public static final Item FIREWEED = registerBlockItem(InfernoBlockItemIds.FIREWEED, InfernoBlocks.FIREWEED);
-	public static final Item PRAIRIE_FIRE = registerBlockItem(InfernoBlockItemIds.PRAIRIE_FIRE, InfernoBlocks.PRAIRIE_FIRE);
+	public static final Item BEARGRASS = registerBlockItem(InfernoBlockItemIds.BEARGRASS, InfernoBlocks.BEARGRASS, properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	public static final Item GOLDENROD = registerBlockItem(InfernoBlockItemIds.GOLDENROD, InfernoBlocks.GOLDENROD, properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	public static final Item GOLDEN_POPPY = registerBlockItem(InfernoBlockItemIds.GOLDEN_POPPY, InfernoBlocks.GOLDEN_POPPY, properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	public static final Item FIREWEED = registerBlockItem(InfernoBlockItemIds.FIREWEED, InfernoBlocks.FIREWEED, properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	public static final Item PRAIRIE_FIRE = registerBlockItem(InfernoBlockItemIds.PRAIRIE_FIRE, InfernoBlocks.PRAIRIE_FIRE, properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	// copper fire
-	public static final Item COPPER_CAMPFIRE = registerBlockItem(InfernoBlockItemIds.COPPER_CAMPFIRE, InfernoBlocks.COPPER_CAMPFIRE, new Item.Properties().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
-
-	private static Item.Properties fireproof() {
-		return new Item.Properties().fireResistant();
-	}
+	public static final Item COPPER_CAMPFIRE = registerBlockItem(InfernoBlockItemIds.COPPER_CAMPFIRE, InfernoBlocks.COPPER_CAMPFIRE, properties().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 
 	public static void init() {
 		TAB = registerCreativeModeTab(FabricCreativeModeTab.builder().title(Component.translatable("itemGroup." + Inferno.MOD_ID)).icon(SHINING_OAK_SAPLING::getDefaultInstance).displayItems((_, output) -> {
@@ -109,14 +112,5 @@ public class InfernoItems {
 			output.insertAfter(Items.PALE_OAK_HANGING_SIGN, SHINING_OAK_SIGN, SHINING_OAK_HANGING_SIGN);
 			output.insertAfter(Items.SOUL_CAMPFIRE, COPPER_CAMPFIRE);
 		});
-
-		FuelValueEvents.BUILD.register((builder, context) -> builder.add(CHARRED_LOG, context.baseSmeltTime() * 40));
-
-		CompostableRegistry.INSTANCE.add(CHARRED_LOG, 1F);
-		CompostableRegistry.INSTANCE.add(BEARGRASS, 0.65F);
-		CompostableRegistry.INSTANCE.add(GOLDENROD, 0.65F);
-		CompostableRegistry.INSTANCE.add(GOLDEN_POPPY, 0.65F);
-		CompostableRegistry.INSTANCE.add(FIREWEED, 0.65F);
-		CompostableRegistry.INSTANCE.add(PRAIRIE_FIRE, 0.65F);
 	}
 }

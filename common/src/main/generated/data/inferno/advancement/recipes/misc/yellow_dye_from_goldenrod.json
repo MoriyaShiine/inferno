@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:yellow_dye_from_goldenrod"
+		"recipes": "inferno:yellow_dye_from_goldenrod"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

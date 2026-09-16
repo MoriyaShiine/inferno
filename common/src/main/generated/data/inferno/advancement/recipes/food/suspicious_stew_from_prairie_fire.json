@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:suspicious_stew_from_prairie_fire"
+		"recipes": "inferno:suspicious_stew_from_prairie_fire"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

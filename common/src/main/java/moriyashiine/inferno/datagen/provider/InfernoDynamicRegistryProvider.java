@@ -15,7 +15,8 @@ public class InfernoDynamicRegistryProvider extends FabricDynamicRegistryProvide
 
 	@Override
 	protected void configure(HolderLookup.Provider registries, Entries entries) {
-		entries.addAll(registries.lookupOrThrow(Registries.CONFIGURED_FEATURE));
+		entries.addAll(registries.lookupOrThrow(Registries.CONTEXT_INT_PROVIDER));
+		entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
 		entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
 	}
 

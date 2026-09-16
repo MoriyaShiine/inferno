@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:shining_oak_pressure_plate"
+		"recipes": "inferno:shining_oak_pressure_plate"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

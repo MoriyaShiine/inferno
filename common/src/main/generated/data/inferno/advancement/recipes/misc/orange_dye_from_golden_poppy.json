@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:orange_dye_from_golden_poppy"
+		"recipes": "inferno:orange_dye_from_golden_poppy"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}

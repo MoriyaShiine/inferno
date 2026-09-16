@@ -7,15 +7,16 @@ import moriyashiine.inferno.common.world.level.block.CharredLogBlock;
 import moriyashiine.inferno.common.world.level.block.CopperFireBlock;
 import moriyashiine.inferno.common.world.level.block.ScorchedEarthBlock;
 import moriyashiine.inferno.common.world.level.block.ShiningOakSaplingBlock;
+import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -24,7 +25,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 import static moriyashiine.strawberrylib.api.module.SLibRegistries.registerBlock;
-import static moriyashiine.strawberrylib.api.module.SLibRegistries.registerBlockType;
 import static net.minecraft.world.level.block.state.BlockBehaviour.Properties.of;
 import static net.minecraft.world.level.block.state.BlockBehaviour.Properties.ofFullCopy;
 
@@ -59,7 +59,7 @@ public class InfernoBlocks {
 			.randomTicks()
 			.instabreak()
 			.sound(InfernoSoundEvents.SHINING_OAK_SAPLING)
-			.pushReaction(PushReaction.DESTROY));
+			.pushReaction(PushReaction.POPPED));
 	public static final Block POTTED_SHINING_OAK_SAPLING = registerBlock(InfernoBlockIds.POTTED_SHINING_OAK_SAPLING, properties -> new FlowerPotBlock(SHINING_OAK_SAPLING, properties), Blocks.flowerPotProperties());
 	public static final Block SHINING_OAK_LOG = registerBlock(InfernoBlockItemIds.SHINING_OAK_LOG, RotatedPillarBlock::new, of()
 			.mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? DyeColor.YELLOW.getMapColor() : MapColor.GOLD)
@@ -73,7 +73,7 @@ public class InfernoBlocks {
 			.sound(InfernoSoundEvents.SHINING_OAK_WOOD));
 	public static final Block STRIPPED_SHINING_OAK_LOG = registerBlock(InfernoBlockItemIds.STRIPPED_SHINING_OAK_LOG, RotatedPillarBlock::new, ofFullCopy(SHINING_OAK_LOG));
 	public static final Block STRIPPED_SHINING_OAK_WOOD = registerBlock(InfernoBlockItemIds.STRIPPED_SHINING_OAK_WOOD, RotatedPillarBlock::new, ofFullCopy(SHINING_OAK_WOOD));
-	public static final Block IRON_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.IRON_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.IRON_SHINING_OAK_LEAVES, properties), of()
+	public static final Block IRON_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.IRON_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.IRON_SHINING_OAK_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), of()
 			.mapColor(MapColor.COLOR_YELLOW)
 			.strength(0.2F)
 			.randomTicks()
@@ -81,10 +81,9 @@ public class InfernoBlocks {
 			.noOcclusion()
 			.isValidSpawn(Blocks::ocelotOrParrot)
 			.isSuffocating(Blocks::never)
-			.isViewBlocking(Blocks::never)
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.isRedstoneConductor(Blocks::never));
-	public static final Block GOLDEN_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.GOLDEN_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.GOLDEN_SHINING_OAK_LEAVES, properties), ofFullCopy(IRON_SHINING_OAK_LEAVES));
+	public static final Block GOLDEN_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.GOLDEN_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.GOLDEN_SHINING_OAK_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), ofFullCopy(IRON_SHINING_OAK_LEAVES));
 	public static final Block SHINING_OAK_PLANKS = registerBlock(InfernoBlockItemIds.SHINING_OAK_PLANKS, Block::new, of()
 			.mapColor(MapColor.GOLD)
 			.instrument(NoteBlockInstrument.BASS)
@@ -99,7 +98,7 @@ public class InfernoBlocks {
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(3)
 			.noOcclusion()
-			.pushReaction(PushReaction.DESTROY));
+			.pushReaction(PushReaction.POPPED));
 	public static final Block SHINING_OAK_TRAPDOOR = registerBlock(InfernoBlockItemIds.SHINING_OAK_TRAPDOOR, properties -> new TrapDoorBlock(SHINING_OAK_BLOCK_SET_TYPE, properties), of()
 			.mapColor(SHINING_OAK_PLANKS.defaultMapColor())
 			.instrument(NoteBlockInstrument.BASS)
@@ -112,7 +111,7 @@ public class InfernoBlocks {
 			.instrument(NoteBlockInstrument.BASS)
 			.noCollision()
 			.strength(0.5F)
-			.pushReaction(PushReaction.DESTROY));
+			.pushReaction(PushReaction.POPPED));
 	public static final Block SHINING_OAK_BUTTON = registerBlock(InfernoBlockItemIds.SHINING_OAK_BUTTON, properties -> new ButtonBlock(SHINING_OAK_BLOCK_SET_TYPE, 30, properties), Blocks.buttonProperties());
 	public static final Block SHINING_OAK_SHELF = registerBlock(InfernoBlockItemIds.SHINING_OAK_SHELF, ShelfBlock::new, of()
 			.mapColor(SHINING_OAK_PLANKS.defaultMapColor())
@@ -150,7 +149,7 @@ public class InfernoBlocks {
 	// remains
 	public static final Block CHARRED_LOG = registerBlock(InfernoBlockItemIds.CHARRED_LOG, CharredLogBlock::new, of()
 			.mapColor(MapColor.COLOR_BLACK)
-			.sound(InfernoSoundEvents.CHARRED_LOG).strength(1).pushReaction(PushReaction.DESTROY));
+			.sound(InfernoSoundEvents.CHARRED_LOG).strength(1).pushReaction(PushReaction.POPPED));
 	public static final Block SCORCHED_EARTH = registerBlock(InfernoBlockItemIds.SCORCHED_EARTH, ScorchedEarthBlock::new, of()
 			.mapColor(DyeColor.BLACK)
 			.randomTicks()
@@ -174,13 +173,11 @@ public class InfernoBlocks {
 			.instabreak()
 			.lightLevel(_ -> 15)
 			.sound(SoundType.WOOL)
-			.pushReaction(PushReaction.DESTROY));
+			.pushReaction(PushReaction.POPPED));
 
 	public static void init() {
-		registerBlockType("copper_fire", CopperFireBlock.CODEC);
-		registerBlockType("falling_pillar", CharredLogBlock.CODEC);
-		StrippableBlockRegistry.register(SHINING_OAK_LOG, STRIPPED_SHINING_OAK_LOG);
-		StrippableBlockRegistry.register(SHINING_OAK_WOOD, STRIPPED_SHINING_OAK_WOOD);
+		BlockTransformerHelper.registerStripping(SHINING_OAK_LOG, STRIPPED_SHINING_OAK_LOG);
+		BlockTransformerHelper.registerStripping(SHINING_OAK_WOOD, STRIPPED_SHINING_OAK_WOOD);
 		BlockEntityTypes.SHELF.addValidBlock(SHINING_OAK_SHELF);
 		BlockEntityTypes.SIGN.addValidBlock(SHINING_OAK_SIGN);
 		BlockEntityTypes.SIGN.addValidBlock(SHINING_OAK_WALL_SIGN);

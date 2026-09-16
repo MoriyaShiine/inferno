@@ -13,7 +13,7 @@
 	},
 	"has_the_recipe": {
 	  "conditions": {
-		"recipe": "inferno:shining_oak_shelf"
+		"recipes": "inferno:shining_oak_shelf"
 	  },
 	  "trigger": "minecraft:recipe_unlocked"
 	}
