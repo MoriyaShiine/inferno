@@ -59,8 +59,9 @@ public class SmokyFogEvent implements ClientTickEvents.EndLevelTick {
 						}
 					});
 				}
-				if (counted[0] % 16 == 0) {
-					targetFireBlocks = counted[0];
+				int target = counted[0] / 16 * 16;
+				if (targetFireBlocks != target) {
+					targetFireBlocks = target;
 				}
 			}
 		} else {
