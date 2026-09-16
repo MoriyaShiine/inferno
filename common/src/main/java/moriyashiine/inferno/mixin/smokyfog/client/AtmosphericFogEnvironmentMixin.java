@@ -19,11 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AtmosphericFogEnvironment.class)
 public class AtmosphericFogEnvironmentMixin {
 	@Inject(method = "setupFog", at = @At("TAIL"))
-	private void inferno$smokyFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, CallbackInfo ci) {
-		float progress = SmokyFogEvent.getProgress(deltaTracker.getGameTimeDeltaPartialTick(false));
+	private void inferno$smokyFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, CallbackInfo ci, @Local(name = "partialTicks") float partialTicks) {
+		float progress = (float) Math.pow(SmokyFogEvent.getProgress(partialTicks), 0.4);
 		if (progress > 0) {
 			fog.environmentalStart = Mth.lerp(progress, fog.environmentalStart, 0);
-			fog.environmentalEnd = Mth.lerp(progress, fog.environmentalEnd, 32);
+			fog.environmentalEnd = Mth.lerp(progress, fog.environmentalEnd, 16);
 		}
 	}
 
