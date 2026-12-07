@@ -24,6 +24,8 @@ public class AtmosphericFogEnvironmentMixin {
 		if (progress > 0) {
 			fog.environmentalStart = Mth.lerp(progress, fog.environmentalStart, 0);
 			fog.environmentalEnd = Mth.lerp(progress, fog.environmentalEnd, 16);
+			fog.skyEnd = Mth.lerp(progress, fog.skyEnd, 16);
+			fog.cloudEnd = Mth.lerp(progress, fog.cloudEnd, 16);
 		}
 	}
 
