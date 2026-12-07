@@ -14,7 +14,7 @@ public class Inferno implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		MidnightConfig.init(MOD_ID, InfernoConfig.class);
+		MidnightConfig.register(MOD_ID, InfernoConfig.class);
 		SLib.init(MOD_ID);
 		initRegistries();
 		initEvents();
