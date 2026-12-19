@@ -1,0 +1,17 @@
+{
+  "break_sound": {
+	"sound_id": "inferno:block.shining_oak_wood_hanging_sign.break"
+  },
+  "fall_sound": {
+	"sound_id": "inferno:block.shining_oak_wood_hanging_sign.fall"
+  },
+  "hit_sound": {
+	"sound_id": "inferno:block.shining_oak_wood_hanging_sign.hit"
+  },
+  "place_sound": {
+	"sound_id": "inferno:block.shining_oak_wood_hanging_sign.place"
+  },
+  "step_sound": {
+	"sound_id": "inferno:block.shining_oak_wood_hanging_sign.step"
+  }
+}

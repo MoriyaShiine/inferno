@@ -1,5 +1,6 @@
 package moriyashiine.inferno.datagen;
 
+import moriyashiine.inferno.common.init.InfernoBlockSoundSets;
 import moriyashiine.inferno.common.init.InfernoContextIntProviders;
 import moriyashiine.inferno.common.init.InfernoWorldGeneration;
 import moriyashiine.inferno.datagen.provider.*;
@@ -13,6 +14,7 @@ public class InfernoDataGenerator implements DataGeneratorEntrypoint {
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
 		pack.addProvider(InfernoBlockLootSubProvider::new);
+		pack.addProvider(InfernoBlockSoundSetTagsProvider::new);
 		InfernoBlockTagsProvider blockTagsProvider = pack.addProvider(InfernoBlockTagsProvider::new);
 		pack.addProvider(InfernoDynamicRegistryProvider::new);
 		pack.addProvider(InfernoEntityTypeTagsProvider::new);
@@ -24,6 +26,7 @@ public class InfernoDataGenerator implements DataGeneratorEntrypoint {
 
 	@Override
 	public void buildRegistry(RegistrySetBuilder registryBuilder) {
+		registryBuilder.add(Registries.BLOCK_SOUND_SET, InfernoBlockSoundSets::bootstrap);
 		registryBuilder.add(Registries.FEATURE, InfernoWorldGeneration::bootstrapFeature);
 		registryBuilder.add(Registries.PLACED_FEATURE, InfernoWorldGeneration::bootstrapPlacedFeature);
 	}

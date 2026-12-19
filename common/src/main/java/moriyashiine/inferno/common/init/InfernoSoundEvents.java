@@ -1,8 +1,6 @@
 package moriyashiine.inferno.common.init;
 
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
 
 import static moriyashiine.strawberrylib.api.module.SLibRegistries.registerSoundEvent;
 
@@ -56,13 +54,6 @@ public class InfernoSoundEvents {
 	public static final SoundEvent SCORCHED_EARTH_HIT = registerSoundEvent("block.scorched_earth.hit");
 	public static final SoundEvent SCORCHED_EARTH_PLACE = registerSoundEvent("block.scorched_earth.place");
 	public static final SoundEvent SCORCHED_EARTH_STEP = registerSoundEvent("block.scorched_earth.step");
-
-	public static final SoundType SHINING_OAK_WOOD = new SoundType(1, 1, SHINING_OAK_WOOD_BREAK, SHINING_OAK_WOOD_STEP, SHINING_OAK_WOOD_PLACE, SHINING_OAK_WOOD_HIT, SHINING_OAK_WOOD_FALL);
-	public static final SoundType SHINING_OAK_WOOD_HANGING_SIGN = new SoundType(1, 1, SHINING_OAK_WOOD_HANGING_SIGN_BREAK, SHINING_OAK_WOOD_HANGING_SIGN_STEP, SHINING_OAK_WOOD_HANGING_SIGN_PLACE, SHINING_OAK_WOOD_HANGING_SIGN_HIT, SHINING_OAK_WOOD_HANGING_SIGN_FALL);
-	public static final SoundType SHINING_OAK_LEAVES = new SoundType(1, 1, SHINING_OAK_LEAVES_BREAK, SHINING_OAK_LEAVES_STEP, SHINING_OAK_LEAVES_PLACE, SHINING_OAK_LEAVES_HIT, SHINING_OAK_LEAVES_FALL);
-	public static final SoundType SHINING_OAK_SAPLING = new SoundType(1, 1, SHINING_OAK_SAPLING_BREAK, SoundEvents.EMPTY, SHINING_OAK_SAPLING_PLACE, SoundEvents.EMPTY, SoundEvents.EMPTY);
-	public static final SoundType CHARRED_LOG = new SoundType(1, 1, CHARRED_LOG_BREAK, CHARRED_LOG_STEP, CHARRED_LOG_PLACE, CHARRED_LOG_HIT, CHARRED_LOG_FALL);
-	public static final SoundType SCORCHED_EARTH = new SoundType(1, 1, SCORCHED_EARTH_BREAK, SCORCHED_EARTH_STEP, SCORCHED_EARTH_PLACE, SCORCHED_EARTH_HIT, SCORCHED_EARTH_FALL);
 
 	public static void init() {
 	}

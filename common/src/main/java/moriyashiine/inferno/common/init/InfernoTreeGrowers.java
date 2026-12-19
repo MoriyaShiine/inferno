@@ -1,6 +1,5 @@
 package moriyashiine.inferno.common.init;
 
-import moriyashiine.inferno.common.Inferno;
 import net.minecraft.core.Holder;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
@@ -15,14 +14,12 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.CherryTrunkPlacer
 
 public class InfernoTreeGrowers {
 	public static final TreeGrower IRON_SHINING_OAK = new TreeGrower(
-			Inferno.id("iron_shining_oak").toString(),
 			WeightedList.of(InfernoWorldGeneration.IRON_SHINING_OAK_TREE),
 			WeightedList.of(),
 			WeightedList.of(),
 			InfernoWorldGeneration.IRON_SHINING_OAK_TREE
 	);
 	public static final TreeGrower GOLDEN_SHINING_OAK = new TreeGrower(
-			Inferno.id("golden_shining_oak").toString(),
 			WeightedList.of(InfernoWorldGeneration.GOLDEN_SHINING_OAK_TREE),
 			WeightedList.of(),
 			WeightedList.of(),

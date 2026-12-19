@@ -8,15 +8,13 @@ import moriyashiine.inferno.common.world.level.block.CopperFireBlock;
 import moriyashiine.inferno.common.world.level.block.ScorchedEarthBlock;
 import moriyashiine.inferno.common.world.level.block.ShiningOakSaplingBlock;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -24,33 +22,35 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.Optional;
+
 import static moriyashiine.strawberrylib.api.module.SLibRegistries.registerBlock;
 import static net.minecraft.world.level.block.state.BlockBehaviour.Properties.of;
 import static net.minecraft.world.level.block.state.BlockBehaviour.Properties.ofFullCopy;
 
 public class InfernoBlocks {
 	// wood type
-	private static final BlockSetType SHINING_OAK_BLOCK_SET_TYPE = new BlockSetTypeBuilder()
-			.openableByHand(true)
-			.openableByWindCharge(true)
-			.buttonActivatedByArrows(true)
-			.pressurePlateActivationRule(BlockSetType.PressurePlateSensitivity.EVERYTHING)
-			.soundType(InfernoSoundEvents.SHINING_OAK_WOOD)
-			.buttonClickOffSound(InfernoSoundEvents.SHINING_OAK_WOOD_BUTTON_CLICK_OFF)
-			.buttonClickOnSound(InfernoSoundEvents.SHINING_OAK_WOOD_BUTTON_CLICK_ON)
-			.doorCloseSound(InfernoSoundEvents.SHINING_OAK_WOOD_DOOR_CLOSE)
-			.doorOpenSound(InfernoSoundEvents.SHINING_OAK_WOOD_DOOR_OPEN)
-			.pressurePlateClickOffSound(InfernoSoundEvents.SHINING_OAK_WOOD_PRESSURE_PLATE_CLICK_OFF)
-			.pressurePlateClickOnSound(InfernoSoundEvents.SHINING_OAK_WOOD_PRESSURE_PLATE_CLICK_ON)
-			.trapdoorCloseSound(InfernoSoundEvents.SHINING_OAK_WOOD_TRAPDOOR_CLOSE)
-			.trapdoorOpenSound(InfernoSoundEvents.SHINING_OAK_WOOD_TRAPDOOR_OPEN)
-			.register(Inferno.id("shining_oak"));
+	private static final BlockSetType SHINING_OAK_BLOCK_SET_TYPE = new BlockSetType(
+			true,
+			true,
+			true,
+			BlockSetType.PressurePlateSensitivity.EVERYTHING,
+			InfernoBlockSoundSets.SHINING_OAK_WOOD,
+			InfernoSoundEvents.SHINING_OAK_WOOD_DOOR_CLOSE,
+			InfernoSoundEvents.SHINING_OAK_WOOD_DOOR_OPEN,
+			InfernoSoundEvents.SHINING_OAK_WOOD_TRAPDOOR_CLOSE,
+			InfernoSoundEvents.SHINING_OAK_WOOD_TRAPDOOR_OPEN,
+			InfernoSoundEvents.SHINING_OAK_WOOD_PRESSURE_PLATE_CLICK_OFF,
+			InfernoSoundEvents.SHINING_OAK_WOOD_PRESSURE_PLATE_CLICK_ON,
+			InfernoSoundEvents.SHINING_OAK_WOOD_BUTTON_CLICK_OFF,
+			InfernoSoundEvents.SHINING_OAK_WOOD_BUTTON_CLICK_ON
+	);
 	private static final WoodType SHINING_OAK_WOOD_TYPE = new WoodTypeBuilder()
-			.soundType(InfernoSoundEvents.SHINING_OAK_WOOD)
-			.hangingSignSoundType(InfernoSoundEvents.SHINING_OAK_WOOD_HANGING_SIGN)
+			.blockSoundSet(InfernoBlockSoundSets.SHINING_OAK_WOOD)
+			.hangingSignBlockSoundSet(InfernoBlockSoundSets.SHINING_OAK_WOOD_HANGING_SIGN)
 			.fenceGateCloseSound(InfernoSoundEvents.SHINING_OAK_WOOD_FENCE_GATE_CLOSE)
 			.fenceGateOpenSound(InfernoSoundEvents.SHINING_OAK_WOOD_FENCE_GATE_OPEN)
-			.register(Inferno.id("shining_oak"), SHINING_OAK_BLOCK_SET_TYPE);
+			.build(Inferno.id("shining_oak"), SHINING_OAK_BLOCK_SET_TYPE);
 
 	// shining oak
 	public static final Block SHINING_OAK_SAPLING = registerBlock(InfernoBlockItemIds.SHINING_OAK_SAPLING, properties -> new ShiningOakSaplingBlock(InfernoTreeGrowers.IRON_SHINING_OAK, InfernoTreeGrowers.GOLDEN_SHINING_OAK, properties), BlockBehaviour.Properties.of()
@@ -58,37 +58,37 @@ public class InfernoBlocks {
 			.noCollision()
 			.randomTicks()
 			.instabreak()
-			.sound(InfernoSoundEvents.SHINING_OAK_SAPLING)
+			.sound(InfernoBlockSoundSets.SHINING_OAK_SAPLING)
 			.pushReaction(PushReaction.POPPED));
 	public static final Block POTTED_SHINING_OAK_SAPLING = registerBlock(InfernoBlockIds.POTTED_SHINING_OAK_SAPLING, properties -> new FlowerPotBlock(SHINING_OAK_SAPLING, properties), Blocks.flowerPotProperties());
 	public static final Block SHINING_OAK_LOG = registerBlock(InfernoBlockItemIds.SHINING_OAK_LOG, RotatedPillarBlock::new, of()
-			.mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? DyeColor.YELLOW.getMapColor() : MapColor.GOLD)
+			.mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.DYE_TO_DEFAULT_COLOR.yellow() : MapColor.GOLD)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2)
-			.sound(InfernoSoundEvents.SHINING_OAK_WOOD));
+			.sound(InfernoBlockSoundSets.SHINING_OAK_WOOD));
 	public static final Block SHINING_OAK_WOOD = registerBlock(InfernoBlockItemIds.SHINING_OAK_WOOD, RotatedPillarBlock::new, of()
 			.mapColor(MapColor.GOLD)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2)
-			.sound(InfernoSoundEvents.SHINING_OAK_WOOD));
+			.sound(InfernoBlockSoundSets.SHINING_OAK_WOOD));
 	public static final Block STRIPPED_SHINING_OAK_LOG = registerBlock(InfernoBlockItemIds.STRIPPED_SHINING_OAK_LOG, RotatedPillarBlock::new, ofFullCopy(SHINING_OAK_LOG));
 	public static final Block STRIPPED_SHINING_OAK_WOOD = registerBlock(InfernoBlockItemIds.STRIPPED_SHINING_OAK_WOOD, RotatedPillarBlock::new, ofFullCopy(SHINING_OAK_WOOD));
-	public static final Block IRON_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.IRON_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.IRON_SHINING_OAK_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), of()
+	public static final Block IRON_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.IRON_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.IRON_SHINING_OAK_LEAVES, Optional.empty(), properties), of()
 			.mapColor(MapColor.COLOR_YELLOW)
 			.strength(0.2F)
 			.randomTicks()
-			.sound(InfernoSoundEvents.SHINING_OAK_LEAVES)
+			.sound(InfernoBlockSoundSets.SHINING_OAK_LEAVES)
 			.noOcclusion()
 			.isValidSpawn(Blocks::ocelotOrParrot)
 			.isSuffocating(Blocks::never)
 			.pushReaction(PushReaction.POPPED)
 			.isRedstoneConductor(Blocks::never));
-	public static final Block GOLDEN_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.GOLDEN_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.GOLDEN_SHINING_OAK_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), ofFullCopy(IRON_SHINING_OAK_LEAVES));
+	public static final Block GOLDEN_SHINING_OAK_LEAVES = registerBlock(InfernoBlockItemIds.GOLDEN_SHINING_OAK_LEAVES, properties -> new UntintedParticleLeavesBlock(0.1F, InfernoParticleTypes.GOLDEN_SHINING_OAK_LEAVES, Optional.empty(), properties), ofFullCopy(IRON_SHINING_OAK_LEAVES));
 	public static final Block SHINING_OAK_PLANKS = registerBlock(InfernoBlockItemIds.SHINING_OAK_PLANKS, Block::new, of()
 			.mapColor(MapColor.GOLD)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2, 3)
-			.sound(InfernoSoundEvents.SHINING_OAK_WOOD));
+			.sound(InfernoBlockSoundSets.SHINING_OAK_WOOD));
 	public static final Block SHINING_OAK_STAIRS = registerBlock(InfernoBlockItemIds.SHINING_OAK_STAIRS, properties -> new StairBlock(SHINING_OAK_PLANKS.defaultBlockState(), properties), ofFullCopy(SHINING_OAK_PLANKS));
 	public static final Block SHINING_OAK_SLAB = registerBlock(InfernoBlockItemIds.SHINING_OAK_SLAB, SlabBlock::new, ofFullCopy(SHINING_OAK_PLANKS));
 	public static final Block SHINING_OAK_FENCE = registerBlock(InfernoBlockItemIds.SHINING_OAK_FENCE, FenceBlock::new, ofFullCopy(SHINING_OAK_PLANKS));
@@ -116,7 +116,7 @@ public class InfernoBlocks {
 	public static final Block SHINING_OAK_SHELF = registerBlock(InfernoBlockItemIds.SHINING_OAK_SHELF, ShelfBlock::new, of()
 			.mapColor(SHINING_OAK_PLANKS.defaultMapColor())
 			.instrument(NoteBlockInstrument.BASS)
-			.sound(SoundType.SHELF)
+			.sound(BlockSoundSets.SHELF)
 			.strength(2, 3));
 	public static final Block SHINING_OAK_SIGN = registerBlock(InfernoBlockItemIds.SHINING_OAK_SIGN, properties -> new StandingSignBlock(SHINING_OAK_WOOD_TYPE, properties), of()
 			.mapColor(SHINING_OAK_PLANKS.defaultMapColor())
@@ -149,13 +149,13 @@ public class InfernoBlocks {
 	// remains
 	public static final Block CHARRED_LOG = registerBlock(InfernoBlockItemIds.CHARRED_LOG, CharredLogBlock::new, of()
 			.mapColor(MapColor.COLOR_BLACK)
-			.sound(InfernoSoundEvents.CHARRED_LOG)
+			.sound(InfernoBlockSoundSets.CHARRED_LOG)
 			.strength(1)
 			.pushReaction(PushReaction.POPPED));
 	public static final Block SCORCHED_EARTH = registerBlock(InfernoBlockItemIds.SCORCHED_EARTH, ScorchedEarthBlock::new, of()
-			.mapColor(DyeColor.BLACK)
+			.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.black())
 			.randomTicks()
-			.sound(InfernoSoundEvents.SCORCHED_EARTH)
+			.sound(InfernoBlockSoundSets.SCORCHED_EARTH)
 			.strength(0.6F));
 	// plants
 	public static final Block BEARGRASS = registerBlock(InfernoBlockItemIds.BEARGRASS, TallFlowerBlock::new, ofFullCopy(Blocks.SUNFLOWER));
@@ -175,7 +175,8 @@ public class InfernoBlocks {
 			.noCollision()
 			.instabreak()
 			.lightLevel(_ -> 15)
-			.sound(SoundType.WOOL)
+			.sound(BlockSoundSets.FIRE)
+			.noTerrainParticles()
 			.pushReaction(PushReaction.POPPED));
 
 	public static void init() {

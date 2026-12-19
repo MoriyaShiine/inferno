@@ -43,7 +43,7 @@ public class SmokyFogEvent implements ClientTickEvents.EndLevelTick {
 			} else if (fireBlocks < targetFireBlocks) {
 				fireBlocks++;
 			}
-			fireBlocks = Mth.clamp(fireBlocks, 0, MAX_FIRE_BLOCKS);
+			fireBlocks = Math.clamp(fireBlocks, 0, MAX_FIRE_BLOCKS);
 		}
 		Minecraft client = Minecraft.getInstance();
 		if (InfernoConfig.smokyFog && client.getCameraEntity() != null) {

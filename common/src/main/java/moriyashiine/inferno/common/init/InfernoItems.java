@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -41,10 +42,14 @@ public class InfernoItems {
 	public static final Item SHINING_OAK_HANGING_SIGN = registerItem(InfernoBlockItemIds.SHINING_OAK_HANGING_SIGN.item(), properties -> new HangingSignItem(InfernoBlocks.SHINING_OAK_HANGING_SIGN, InfernoBlocks.SHINING_OAK_WALL_HANGING_SIGN, properties), fireproof()
 			.useBlockDescriptionPrefix()
 			.stacksTo(16));
-	public static final Item SHINING_OAK_RAFT = registerItem(InfernoItemIds.SHINING_OAK_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_RAFT, properties), fireproof()
-			.stacksTo(1));
-	public static final Item SHINING_OAK_CHEST_RAFT = registerItem(InfernoItemIds.SHINING_OAK_CHEST_RAFT, properties -> new BoatItem(InfernoEntityTypes.SHINING_OAK_CHEST_RAFT, properties), fireproof()
-			.stacksTo(1));
+	public static final Item SHINING_OAK_RAFT = registerItem(InfernoItemIds.SHINING_OAK_RAFT, BoatItem::new, fireproof()
+			.stacksTo(1)
+			.spawns(InfernoEntityTypes.SHINING_OAK_RAFT)
+			.dispensed(DispenseBehaviorIds.BOAT));
+	public static final Item SHINING_OAK_CHEST_RAFT = registerItem(InfernoItemIds.SHINING_OAK_CHEST_RAFT, BoatItem::new, fireproof()
+			.stacksTo(1)
+			.spawns(InfernoEntityTypes.SHINING_OAK_CHEST_RAFT)
+			.dispensed(DispenseBehaviorIds.BOAT));
 	// remains
 	public static final Item CHARRED_LOG = registerBlockItem(InfernoBlockItemIds.CHARRED_LOG, InfernoBlocks.CHARRED_LOG, properties()
 			.compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
